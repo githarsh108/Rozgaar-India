@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Hanken Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-rust: #C4622D;
+  --color-warm-stone: #C8C5BB;
+  --color-brand-bg: #F5F4F0;
+  --color-brand-charcoal: #1A1A18;
+}
+
+body {
+  background-color: #F5F4F0;
+  color: #1A1A18;
+  font-family: "Hanken Grotesk", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark {
+  --color-brand-bg: #0D0D0C;
+  --color-brand-charcoal: #F5F4F0;
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0D0D0C;
+  color: #F5F4F0;
+}
+
+/* Glassmorphism custom styling as requested in the design specs */
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border-left: 1px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(200, 197, 187, 0.4);
+  border-right: 1px solid rgba(200, 197, 187, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.96);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+html.dark .glass-card {
+  background: rgba(24, 24, 27, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+html.dark .glass-card:hover {
+  background: rgba(39, 39, 42, 0.9);
+}
